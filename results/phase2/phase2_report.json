@@ -1,0 +1,255 @@
+{
+ "motif_zoo": {
+  "lin": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "lin"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "lin"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 3
+  },
+  "relu": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "relu"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "relu"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 3
+  },
+  "sub": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "sub"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "sub"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 3
+  },
+  "not": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "not"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "not"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 3
+  },
+  "and": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "and"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "and"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 3
+  },
+  "max": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "max"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "max"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 4
+  },
+  "abs": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "abs"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "abs"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 5
+  },
+  "clip": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "clip"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "clip"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 5
+  },
+  "ramp": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "ramp"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "ramp"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 6
+  },
+  "gate": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "gate"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "gate"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 5
+  },
+  "mux": {
+   "source_ops": [
+    "constant",
+    "constant",
+    "mux"
+   ],
+   "recovered_ops": [
+    "constant",
+    "constant",
+    "mux"
+   ],
+   "recognised": true,
+   "round_trip_exact": true,
+   "units": 10
+  }
+ },
+ "composite": {
+  "units": 449,
+  "parameters": 1242,
+  "source_calls": 182,
+  "recovered_calls": 182,
+  "call_sequence_identical": true,
+  "source_op_histogram": {
+   "constant": 12,
+   "abs": 21,
+   "not": 15,
+   "sub": 26,
+   "and": 15,
+   "relu": 12,
+   "mux": 22,
+   "gate": 9,
+   "clip": 8,
+   "lin": 17,
+   "ramp": 6,
+   "max": 19
+  },
+  "recovered_op_histogram": {
+   "constant": 12,
+   "abs": 21,
+   "not": 15,
+   "sub": 26,
+   "and": 15,
+   "relu": 12,
+   "mux": 22,
+   "gate": 9,
+   "clip": 8,
+   "lin": 17,
+   "ramp": 6,
+   "max": 19
+  },
+  "functional": {
+   "probes": 60,
+   "steps": 3,
+   "values_compared": 540,
+   "bitwise_equal": 540,
+   "bitwise_equal_fraction": 1.0,
+   "max_abs_error": 0.0,
+   "max_rel_error": 0.0,
+   "round_trip_exact": true
+  }
+ },
+ "corpus": {
+  "trials": 200,
+  "total_source_calls": 4921,
+  "op_sequence_identical": 189,
+  "call_sequence_identical": 189,
+  "call_sequence_equivalent": 200,
+  "wire_round_trip_exact": 200,
+  "bitwise_functional_exact": 200,
+  "max_functional_error_over_corpus": 0.0,
+  "op_confusions": {
+   "relu->and": 10,
+   "lin->sub": 1
+  }
+ },
+ "soundness": {
+  "fake_clip_different_sources": {
+   "labelled_clip": false,
+   "round_trip_exact": true
+  },
+  "fake_and_wrong_bias": {
+   "labelled_and": false,
+   "round_trip_exact": true
+  },
+  "fake_max_wrong_operand": {
+   "labelled_max": false,
+   "round_trip_exact": true
+  },
+  "fake_gate_different_gates": {
+   "labelled_gate": false,
+   "round_trip_exact": true
+  },
+  "unsupported_operator": {
+   "labelled_as_motif": false,
+   "recovered_ops": [
+    "constant",
+    "lin"
+   ],
+   "round_trip_exact": true,
+   "note": "a three-term weighted sum is not in the helper set; it stays a generic row"
+  }
+ }
+}

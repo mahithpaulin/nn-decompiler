@@ -1,0 +1,30 @@
+{
+ "toy": {
+  "input_dim": 4,
+  "output_dim": 2,
+  "dense_parameters": 10,
+  "sparse_units": 2,
+  "sparse_parameters": 10,
+  "recovered_calls": 2,
+  "recovered_kinds": {
+   "lin": 2
+  },
+  "round_trip_wire_exact": true,
+  "dense_vs_sparse_max_abs_error": 6.106226635438361e-16,
+  "dense_vs_sparse_bitwise_equal_fraction": 0.702
+ },
+ "hardwired_contract": {
+  "input_dim": 142,
+  "output_dim": 7,
+  "dense_parameters": 1001,
+  "sparse_units": 7,
+  "sparse_parameters": 1001,
+  "recovered_calls": 7,
+  "recovered_kinds": {
+   "lin": 7
+  },
+  "round_trip_wire_exact": true,
+  "dense_vs_sparse_max_abs_error": 1.021405182655144e-14,
+  "dense_vs_sparse_bitwise_equal_fraction": 0.9225714285714286
+ }
+}

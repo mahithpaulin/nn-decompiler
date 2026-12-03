@@ -1,0 +1,106 @@
+{
+ "models": {
+  "mlp_bool": {
+   "sizes": [
+    4,
+    32,
+    16,
+    2
+   ],
+   "parameters": 722,
+   "structural": {
+    "name": "mlp_bool",
+    "input_shape": [
+     4
+    ],
+    "parameters": 722,
+    "fingerprint": "64d49bdf38ade163cf4b7eeb8d5a8dba9d794cf439cb27c45f395029ff32befa",
+    "layers": [
+     {
+      "kind": "linear",
+      "name": "fc0",
+      "parameters": 160,
+      "weight_shape": [
+       32,
+       4
+      ],
+      "weight_l2": 3.2351820875851818,
+      "weight_mean": 0.018650148254891974,
+      "weight_std": 0.2853435587147679,
+      "bias_mean": -0.015487756820220966,
+      "bias_std": 0.0998783337811929
+     },
+     {
+      "kind": "linear",
+      "name": "fc1",
+      "parameters": 528,
+      "weight_shape": [
+       16,
+       32
+      ],
+      "weight_l2": 6.851399644449405,
+      "weight_mean": -0.009732933139389388,
+      "weight_std": 0.30263547887669895,
+      "bias_mean": 0.008848151803249493,
+      "bias_std": 0.08650901622171937
+     },
+     {
+      "kind": "linear",
+      "name": "fc2",
+      "parameters": 34,
+      "weight_shape": [
+       2,
+       16
+      ],
+      "weight_l2": 1.6767751284140957,
+      "weight_mean": -0.014083312475122511,
+      "weight_std": 0.2960800124744263,
+      "bias_mean": 0.03916110843420029,
+      "bias_std": 0.0049095675349235535
+     }
+    ]
+   },
+   "structural_code_bytes": 1293,
+   "permutation": {
+    "function_max_abs_difference": 4.440892098500626e-16,
+    "function_bitwise_identical": false,
+    "function_identical_to_rounding": true,
+    "note": "The permutation leaves the mathematical function unchanged.  It is not bitwise identical in floating point because the order of the accumulation over hidden units changes, so the rounding changes.",
+    "max_weight_change_per_layer": [
+     0.976230800151825,
+     1.4061325788497925,
+     0.0
+    ],
+    "weights_changed": true,
+    "canonical_fingerprint_original": "17cba2d0a71b9e5ad688b4a58b4aba302fa1ce8e7a144a911d1092a54dc82e3b",
+    "canonical_fingerprint_permuted": "17cba2d0a71b9e5ad688b4a58b4aba302fa1ce8e7a144a911d1092a54dc82e3b",
+    "canonical_forms_identical": true,
+    "raw_fingerprint_original": "64d49bdf38ade163cf4b7eeb8d5a8dba9d794cf439cb27c45f395029ff32befa",
+    "raw_fingerprint_permuted": "833d357431b993b0c5b0dfb6fb99fc06d40b0d1a50be82e32775d8e01f00b586",
+    "raw_fingerprints_differ": true,
+    "hidden_units": 32,
+    "equivalence_class_size_at_least": 263130836933693530167218012160000000
+   },
+   "motif_coverage": {
+    "sparse_units": 50,
+    "recovered_calls": 50,
+    "kind_histogram": {
+     "relu": 48,
+     "lin": 2
+    },
+    "motif_calls": {},
+    "motif_fraction": 0.0,
+    "round_trip_exact": true
+   },
+   "truth_table": {
+    "domain_size": 16,
+    "table_entries": 16,
+    "code_bytes": 821,
+    "network_parameters": 722,
+    "mismatches": 0,
+    "exact": true,
+    "compression_vs_parameters": 45.125
+   }
+  }
+ }
+}

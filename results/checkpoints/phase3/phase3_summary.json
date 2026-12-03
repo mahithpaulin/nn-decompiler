@@ -1,0 +1,18 @@
+{
+ "torch": "2.11.0+cpu",
+ "cuda": null,
+ "device": "cpu",
+ "gpu_used": false,
+ "mnist_mlp": {
+  "parameters": 235146,
+  "test_acc": 0.9761000275611877,
+  "train_seconds": 6.614551782608032
+ },
+ "bool_mlp": {
+  "parameters": 722,
+  "accuracy": 1.0
+ },
+ "mnist_mlp_small": {
+  "parameters": 50890
+ }
+}

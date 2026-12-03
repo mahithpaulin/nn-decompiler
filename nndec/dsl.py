@@ -273,3 +273,27 @@ def apply_call(b: Builder, call: Call) -> int:
         x, y, g, one, m = args
         return b.mux("mux", x, y, g, one, m, record=False)
     raise ValueError(f"unknown op {op!r}")
+
+
+def calls_equivalent(a: Call, b: Call, input_size: int = 8, state_size: int = 0) -> bool:
+    """Do two calls produce the same units?
+
+    Some labels denote the same computation.  ``relu([(x,1)], 0)`` and
+    ``and([x])`` are the same row; ``lin([(a,1),(b,-1)], 0)`` and ``sub(a,b)``
+    are the same row.  The test compiles both calls in isolation and compares
+    the rows they emit, so it does not rely on a hand-written list of
+    equivalent label names.
+    """
+    if a.op == b.op and a.args == b.args:
+        return True
+    try:
+        net_a = compile_calls([a], input_size, state_size)
+        net_b = compile_calls([b], input_size, state_size)
+    except Exception:
+        return False
+    if len(net_a.units) != len(net_b.units):
+        return False
+    for ua, ub in zip(net_a.units, net_b.units):
+        if ua.act != ub.act or ua.bias != ub.bias or ua.terms != ub.terms:
+            return False
+    return True

@@ -1,0 +1,546 @@
+{
+ "models": {
+  "cnn_mnist": {
+   "parameters": 824458,
+   "structural": {
+    "name": "cnn_mnist",
+    "input_shape": [
+     1,
+     28,
+     28
+    ],
+    "parameters": 824458,
+    "fingerprint": "929fbf8149b501fcac69f37df167cbd5c18c040555520a663b9c5565a16c7537",
+    "layers": [
+     {
+      "kind": "conv2d",
+      "name": "conv1",
+      "parameters": 320,
+      "weight_shape": [
+       32,
+       1,
+       3,
+       3
+      ],
+      "weight_l2": 5.214518495239223,
+      "weight_mean": -0.009178731744517185,
+      "weight_std": 0.30713132478709926,
+      "bias_mean": -0.012865714030340314,
+      "bias_std": 0.09955825088959369,
+      "kernel": [
+       3,
+       3
+      ],
+      "stride": [
+       1,
+       1
+      ],
+      "padding": [
+       1,
+       1
+      ]
+     },
+     {
+      "kind": "relu",
+      "name": "relu1",
+      "parameters": 0
+     },
+     {
+      "kind": "maxpool",
+      "name": "pool1",
+      "parameters": 0
+     },
+     {
+      "kind": "conv2d",
+      "name": "conv2",
+      "parameters": 18496,
+      "weight_shape": [
+       64,
+       32,
+       3,
+       3
+      ],
+      "weight_l2": 27.055095646410074,
+      "weight_mean": 0.0016548630115641573,
+      "weight_std": 0.19927272867369655,
+      "bias_mean": 0.029330020598990814,
+      "bias_std": 0.09120443598527568,
+      "kernel": [
+       3,
+       3
+      ],
+      "stride": [
+       1,
+       1
+      ],
+      "padding": [
+       1,
+       1
+      ]
+     },
+     {
+      "kind": "relu",
+      "name": "relu2",
+      "parameters": 0
+     },
+     {
+      "kind": "maxpool",
+      "name": "pool2",
+      "parameters": 0
+     },
+     {
+      "kind": "flatten",
+      "name": "flatten",
+      "parameters": 0
+     },
+     {
+      "kind": "linear",
+      "name": "fc1",
+      "parameters": 803072,
+      "weight_shape": [
+       256,
+       3136
+      ],
+      "weight_l2": 44.82807392924116,
+      "weight_mean": 4.241619094362116e-05,
+      "weight_std": 0.05003131453024193,
+      "bias_mean": 0.013468138799510143,
+      "bias_std": 0.09832353987943238
+     },
+     {
+      "kind": "relu",
+      "name": "relu3",
+      "parameters": 0
+     },
+     {
+      "kind": "linear",
+      "name": "fc2",
+      "parameters": 2570,
+      "weight_shape": [
+       10,
+       256
+      ],
+      "weight_l2": 5.022952753486676,
+      "weight_mean": -0.0018327791370197134,
+      "weight_std": 0.09925790097759687,
+      "bias_mean": -0.01083838352933526,
+      "bias_std": 0.09474747859367111
+     }
+    ]
+   },
+   "decompile_seconds": 0.001,
+   "recovered_code_bytes": 1578,
+   "forward_max_abs_error": 24.988716480408026,
+   "forward_output_shape": [
+    8,
+    10
+   ],
+   "gabor": {
+    "filters": 32,
+    "raw_parameters": 288,
+    "parametric_parameters": 192,
+    "mean_relative_rmse": 0.7358068400900984,
+    "median_relative_rmse": 0.7407690881761254,
+    "best_relative_rmse": 0.48972315641410763,
+    "worst_relative_rmse": 1.1084844130416243,
+    "orientations_deg": [
+     -45.0,
+     0.0,
+     -45.0,
+     -90.0,
+     -45.0,
+     0.0,
+     -135.0,
+     -90.0,
+     -135.0,
+     -45.0,
+     -45.0,
+     180.0,
+     -135.0,
+     -90.0,
+     -90.0,
+     0.0
+    ],
+    "frequencies": [
+     0.471,
+     0.333,
+     0.471,
+     0.333,
+     0.471,
+     0.333,
+     0.471,
+     0.333,
+     0.471,
+     0.471,
+     0.471,
+     0.333,
+     0.471,
+     0.333,
+     0.333,
+     0.333
+    ],
+    "per_filter": [
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 2.0,
+      "sigma_perp": 1.0,
+      "phase": 2.899931680236732,
+      "rmse": 0.18547235708806292,
+      "relative_rmse": 0.9314787819950002,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.3568247405768257
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 4.83321946706122,
+      "rmse": 0.29516679889116193,
+      "relative_rmse": 0.9366891142520853,
+      "orientation_deg": 0.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.8936893323534689
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 2.0,
+      "sigma_perp": 1.0,
+      "phase": 3.383253626942854,
+      "rmse": 0.18925228940041225,
+      "relative_rmse": 0.8393451099623802,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.45755537777837096
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 1.933287786824488,
+      "rmse": 0.14060774787795258,
+      "relative_rmse": 0.8619764996636016,
+      "orientation_deg": -90.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.2394805034255752
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 6.0,
+      "sigma_perp": 1.0,
+      "phase": 2.899931680236732,
+      "rmse": 0.19322194825837383,
+      "relative_rmse": 0.6217386462857662,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.8692399867191689
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 4.0,
+      "phase": 5.316541413767342,
+      "rmse": 0.3478018564876458,
+      "relative_rmse": 0.962369710943308,
+      "orientation_deg": 0.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.1754993937456049
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 6.0,
+      "sigma_perp": 1.0,
+      "phase": 4.349897520355098,
+      "rmse": 0.14691074154307351,
+      "relative_rmse": 0.49218183623737455,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.8018598100348107
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 2.0,
+      "phase": 5.799863360473464,
+      "rmse": 0.24368374186951422,
+      "relative_rmse": 0.7556866979783734,
+      "orientation_deg": -90.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.9358625397663736
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 1.449965840118366,
+      "rmse": 0.23528363256350518,
+      "relative_rmse": 0.6845754907886575,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 1.0631223535660828
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 2.0,
+      "sigma_perp": 1.0,
+      "phase": 5.316541413767342,
+      "rmse": 0.21159440898022627,
+      "relative_rmse": 0.6976014021866861,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.8280111704602702
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 4.349897520355098,
+      "rmse": 0.13359060675470386,
+      "relative_rmse": 0.5206511945599396,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.5925167279605792
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 5.0,
+      "phase": 1.933287786824488,
+      "rmse": 0.16789260965064534,
+      "relative_rmse": 0.6060878395234909,
+      "orientation_deg": 180.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.6906126479625092
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 6.0,
+      "sigma_perp": 1.0,
+      "phase": 4.83321946706122,
+      "rmse": 0.22034679303560697,
+      "relative_rmse": 0.7476717199566927,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.7816891238010473
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 4.83321946706122,
+      "rmse": 0.13532298493702954,
+      "relative_rmse": 0.527521587467908,
+      "orientation_deg": -90.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.5922501421881217
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 1.933287786824488,
+      "rmse": 0.18727791467483448,
+      "relative_rmse": 0.7338664563955581,
+      "orientation_deg": -90.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.5861132837433679
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 5.316541413767342,
+      "rmse": 0.26950980578279765,
+      "relative_rmse": 0.7761273124959339,
+      "orientation_deg": 0.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.0852398130800796
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 2.0,
+      "phase": 2.41660973353061,
+      "rmse": 0.18205217839365406,
+      "relative_rmse": 0.7149563613044198,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.5835461392386737
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 0.966643893412244,
+      "rmse": 0.31696823317345557,
+      "relative_rmse": 0.9984501316732526,
+      "orientation_deg": 0.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.9070291202066748
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 2.0,
+      "phase": 2.41660973353061,
+      "rmse": 0.2798326657139919,
+      "relative_rmse": 0.861472610514183,
+      "orientation_deg": -90.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.9496342733999747
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 4.83321946706122,
+      "rmse": 0.16089193536170668,
+      "relative_rmse": 0.5547397764753631,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.7570637414021648
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 1.933287786824488,
+      "rmse": 0.18575613806872643,
+      "relative_rmse": 0.8972112673189896,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.3857797420767625
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 4.349897520355098,
+      "rmse": 0.24066689095549926,
+      "relative_rmse": 0.7045675514782692,
+      "orientation_deg": 180.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.0500982348398884
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 3.866575573648976,
+      "rmse": 0.11375523187251775,
+      "relative_rmse": 0.48972315641410763,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.4856059389338399
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 2.0,
+      "sigma_perp": 1.0,
+      "phase": 5.799863360473464,
+      "rmse": 0.16688340462770856,
+      "relative_rmse": 0.5159165895915626,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.9416940489603993
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 1.449965840118366,
+      "rmse": 0.279299787602623,
+      "relative_rmse": 0.705525972784613,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 1.4104500412244798
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 6.0,
+      "sigma_perp": 1.0,
+      "phase": 3.383253626942854,
+      "rmse": 0.2469941250562534,
+      "relative_rmse": 0.7532395687637726,
+      "orientation_deg": -135.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.9677195259667495
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 2.899931680236732,
+      "rmse": 0.3907491708032777,
+      "relative_rmse": 0.8626665125774574,
+      "orientation_deg": 0.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.8465146609447765
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 2.0,
+      "phase": 0.483321946706122,
+      "rmse": 0.1796593034874282,
+      "relative_rmse": 0.5257227791835415,
+      "orientation_deg": 180.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.051062018483796
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 2.0,
+      "sigma_perp": 1.0,
+      "phase": 1.933287786824488,
+      "rmse": 0.2107479081812005,
+      "relative_rmse": 0.6496883421435781,
+      "orientation_deg": -45.0,
+      "frequency_cycles_per_pixel": 0.47140452079103173,
+      "filter_energy": 0.9470194677211909
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 1.0,
+      "phase": 1.449965840118366,
+      "rmse": 0.25152740746391555,
+      "relative_rmse": 1.1084844130416243,
+      "orientation_deg": 0.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 0.4633977887594044
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 1.0,
+      "sigma_perp": 6.0,
+      "phase": 4.349897520355098,
+      "rmse": 0.2859028088832889,
+      "relative_rmse": 0.7576222317209713,
+      "orientation_deg": -90.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.2816632552134357
+     },
+     {
+      "amplitude": 0.5,
+      "sigma_parallel": 3.0,
+      "sigma_perp": 1.0,
+      "phase": 4.83321946706122,
+      "rmse": 0.2754776280272764,
+      "relative_rmse": 0.7502622172046884,
+      "orientation_deg": 180.0,
+      "frequency_cycles_per_pixel": 0.3333333333333333,
+      "filter_energy": 1.2133581926574712
+     }
+    ]
+   },
+   "motif_coverage": {
+    "kind_histogram": {
+     "relu": 32
+    },
+    "round_trip_exact": true
+   },
+   "weights_saved": "/data/data/com.termux/files/home/projects/nn-decompiler/results/phase4/cnn_mnist_weights.npz"
+  }
+ }
+}
