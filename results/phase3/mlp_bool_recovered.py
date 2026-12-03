@@ -23,11 +23,11 @@ def _conv2d(x, w, b, stride=(1, 1), padding=(0, 0)):
     idx = 0
     for i in range(ci):
         for a in range(kh):
-            for b in range(kw):
-                patch = xp[:, i, a:a + (out_h - 1) * sh + 1:sh, b:b + (out_w - 1) * sw + 1:sw]
+            for kk in range(kw):
+                patch = xp[:, i, a:a + (out_h - 1) * sh + 1:sh, kk:kk + (out_w - 1) * sw + 1:sw]
                 cols[:, idx, :] = patch.reshape(n, -1)
                 idx += 1
-    out = np.einsum('oc,ncp->nop', w, cols) + b.reshape(1, -1, 1)
+    out = np.einsum('oc,ncp->nop', w.reshape(co, -1), cols) + b.reshape(1, -1, 1)
     return out.reshape(n, co, out_h, out_w)
 
 

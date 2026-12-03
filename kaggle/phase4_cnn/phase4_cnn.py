@@ -13,18 +13,23 @@ import torch.nn.functional as F
 
 print("=== environment ===")
 print("torch", torch.__version__, "cuda", torch.version.cuda, "available", torch.cuda.is_available())
-if not torch.cuda.is_available():
-    raise SystemExit("NO GPU: refusing to train on CPU")
-print("device", torch.cuda.get_device_name(0), "capability", torch.cuda.get_device_capability(0))
-print("vram_gib", round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2))
-x = torch.randn(4096, 4096, device="cuda")
-torch.cuda.synchronize()
-t0 = time.time()
-y = (x @ x).sum().item()
-torch.cuda.synchronize()
-print("matmul check", y, round(time.time() - t0, 3), "s")
+GPU = torch.cuda.is_available()
+if GPU:
+    print("device", torch.cuda.get_device_name(0), "capability", torch.cuda.get_device_capability(0))
+    print("vram_gib", round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2))
+    x = torch.randn(4096, 4096, device="cuda")
+    torch.cuda.synchronize()
+    t0 = time.time()
+    y = (x @ x).sum().item()
+    torch.cuda.synchronize()
+    print("matmul check", y, round(time.time() - t0, 3), "s")
+else:
+    torch.set_num_threads(4)
+    print("running on CPU with", torch.get_num_threads(), "threads")
+    print("NOTE: no GPU in this session -- the GPU claim is established by the")
+    print("separate smoke kernel, not by this one.")
 
-device = "cuda"
+device = "cuda" if GPU else "cpu"
 torch.manual_seed(0)
 random.seed(0)
 np.random.seed(0)
@@ -109,7 +114,8 @@ print("cnn parameters", sum(p.numel() for p in model.parameters()))
 opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
 history = []
 t0 = time.time()
-for epoch in range(5):
+EPOCHS = 5 if GPU else 3
+for epoch in range(EPOCHS):
     tr_loss, tr_acc = run_epoch(model, train_loader, opt, f"epoch{epoch}")
     te_loss, te_acc = run_epoch(model, test_loader, None, f"epoch{epoch}")
     history.append({"epoch": epoch, "train_loss": tr_loss, "train_acc": tr_acc, "test_loss": te_loss, "test_acc": te_acc})
@@ -148,7 +154,8 @@ wide = WideCNN().to(device)
 print("wide cnn parameters", sum(p.numel() for p in wide.parameters()))
 opt2 = torch.optim.AdamW(wide.parameters(), lr=1e-3, weight_decay=1e-4)
 t0 = time.time()
-for epoch in range(3):
+WIDE_EPOCHS = 3 if GPU else 1
+for epoch in range(WIDE_EPOCHS):
     tr_loss, tr_acc = run_epoch(wide, train_loader, opt2, f"wide{epoch}")
     te_loss, te_acc = run_epoch(wide, test_loader, None, f"wide{epoch}")
     print(f"wide epoch {epoch}: train acc={tr_acc:.4f} | test acc={te_acc:.4f}")
@@ -158,7 +165,8 @@ save_npz(f"{OUT_DIR}/cnn_mnist_wide.npz", wide)
 
 summary = {
     "torch": torch.__version__,
-    "device": torch.cuda.get_device_name(0),
+    "device": torch.cuda.get_device_name(0) if GPU else "cpu",
+    "gpu_used": GPU,
     "cnn": {"parameters": sum(p.numel() for p in model.parameters()),
             "test_acc": history[-1]["test_acc"], "train_seconds": train_seconds},
     "wide_cnn": {"parameters": sum(p.numel() for p in wide.parameters()),

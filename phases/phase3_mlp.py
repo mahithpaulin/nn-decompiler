@@ -234,9 +234,40 @@ def truth_table_recovery(net: DenseNet, domain: np.ndarray) -> Dict:
     }
 
 
+def null_control(sizes: List[int], trials: int = 20, seed: int = 3) -> Dict:
+    """Motif coverage on *random* weights of the same shape.
+
+    Without this, a motif count of zero on trained weights could just mean the
+    recogniser never fires on anything of this size.  The null model says what
+    coincidence looks like, so the trained-weight number can be read.
+    """
+    rng = np.random.default_rng(seed)
+    fractions = []
+    kinds = {}
+    for _ in range(trials):
+        layers = []
+        for i, (a, b) in enumerate(zip(sizes[:-1], sizes[1:])):
+            layers.append(
+                DenseLayer(kind="linear", name=f"fc{i}",
+                           weight=rng.normal(0, 0.3, (b, a)), bias=rng.normal(0, 0.1, b))
+            )
+        net = DenseNet(layers=layers, input_shape=(sizes[0],), name="null")
+        cov = motif_coverage(net)
+        fractions.append(cov["motif_fraction"])
+        for k, v in cov["kind_histogram"].items():
+            kinds[k] = kinds.get(k, 0) + v
+    return {
+        "trials": trials,
+        "sizes": sizes,
+        "mean_motif_fraction": float(np.mean(fractions)),
+        "max_motif_fraction": float(np.max(fractions)),
+        "kind_histogram_total": kinds,
+    }
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    report: Dict = {"models": {}}
+    report: Dict = {"models": {}, "null_control": {}}
 
     specs = [
         ("mlp_mnist", [784, 256, 128, 10]),
@@ -282,6 +313,12 @@ def main():
               f"perm_same_to_rounding={entry['permutation']['function_identical_to_rounding']} "
               f"canonical_same={entry['permutation']['canonical_forms_identical']} "
               f"motifs={entry['motif_coverage']['motif_calls']}")
+
+    for sizes in ([784, 256, 128, 10], [4, 32, 16, 2]):
+        null = null_control(sizes)
+        report["null_control"][str(sizes)] = null
+        print(f"[null] {sizes}: mean_motif_fraction={null['mean_motif_fraction']} "
+              f"kinds={null['kind_histogram_total']}")
 
     (OUT / "phase3_report.json").write_text(json.dumps(report, indent=1))
     print("\nartifacts in", OUT)

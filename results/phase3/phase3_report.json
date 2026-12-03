@@ -1,5 +1,175 @@
 {
  "models": {
+  "mlp_mnist": {
+   "sizes": [
+    784,
+    256,
+    128,
+    10
+   ],
+   "parameters": 235146,
+   "structural": {
+    "name": "mlp_mnist",
+    "input_shape": [
+     784
+    ],
+    "parameters": 235146,
+    "fingerprint": "053cec82bc795d94ebc003638b1976832f64b2bd17f5ba66469b21793e732c30",
+    "layers": [
+     {
+      "kind": "linear",
+      "name": "fc0",
+      "parameters": 200960,
+      "weight_shape": [
+       256,
+       784
+      ],
+      "weight_l2": 16.82128872809639,
+      "weight_mean": -0.0011497432528338684,
+      "weight_std": 0.03752991219987769,
+      "bias_mean": -0.004516515802492904,
+      "bias_std": 0.021417533051340375
+     },
+     {
+      "kind": "linear",
+      "name": "fc1",
+      "parameters": 32896,
+      "weight_shape": [
+       128,
+       256
+      ],
+      "weight_l2": 10.016100788553471,
+      "weight_mean": 0.001946143493087471,
+      "weight_std": 0.05529742661907224,
+      "bias_mean": 0.003623663642883912,
+      "bias_std": 0.042873695911074386
+     },
+     {
+      "kind": "linear",
+      "name": "fc2",
+      "parameters": 1290,
+      "weight_shape": [
+       10,
+       128
+      ],
+      "weight_l2": 2.820425189971833,
+      "weight_mean": -0.009307647901988503,
+      "weight_std": 0.07828188695404237,
+      "bias_mean": -0.011000580899417401,
+      "bias_std": 0.06562382036532133
+     }
+    ]
+   },
+   "structural_code_bytes": 1312,
+   "permutation": {
+    "function_max_abs_difference": 3.552713678800501e-15,
+    "function_bitwise_identical": false,
+    "function_identical_to_rounding": true,
+    "note": "The permutation leaves the mathematical function unchanged.  It is not bitwise identical in floating point because the order of the accumulation over hidden units changes, so the rounding changes.",
+    "max_weight_change_per_layer": [
+     0.5500957518815994,
+     0.3614054322242737,
+     0.0
+    ],
+    "weights_changed": true,
+    "canonical_fingerprint_original": "d865e2593a2c5519d87942256092d34782b082448a1ace9bc285596b5ec07931",
+    "canonical_fingerprint_permuted": "d865e2593a2c5519d87942256092d34782b082448a1ace9bc285596b5ec07931",
+    "canonical_forms_identical": true,
+    "raw_fingerprint_original": "053cec82bc795d94ebc003638b1976832f64b2bd17f5ba66469b21793e732c30",
+    "raw_fingerprint_permuted": "d803e06d9cb21f59085abbbf706cf9765b0b82e08858afd1c32996b5a504f284",
+    "raw_fingerprints_differ": true,
+    "hidden_units": 256,
+    "equivalence_class_size_at_least": 857817775342842654119082271681232625157781520279485619859655650377269452553147589377440291360451408450375885342336584306157196834693696475322289288497426025679637332563368786442675207626794560187968867971521143307702077526646451464709187326100832876325702818980773671781454170250523018608495319068138257481070252817559459476987034665712738139286205234756808218860701203611083152093501947437109101726968262861606263662435022840944191408424615936000000000000000000000000000000000000000000000000000000000000000
+   },
+   "motif_coverage": {
+    "sparse_units": 394,
+    "recovered_calls": 394,
+    "kind_histogram": {
+     "relu": 384,
+     "lin": 10
+    },
+    "motif_calls": {},
+    "motif_fraction": 0.0,
+    "round_trip_exact": true
+   }
+  },
+  "mlp_mnist_small": {
+   "sizes": [
+    784,
+    64,
+    10
+   ],
+   "parameters": 50890,
+   "structural": {
+    "name": "mlp_mnist_small",
+    "input_shape": [
+     784
+    ],
+    "parameters": 50890,
+    "fingerprint": "f5f56ffc8c35e177f58fbc10d8b2eef7184a6090824f7ded28faa4bed34dbea7",
+    "layers": [
+     {
+      "kind": "linear",
+      "name": "fc0",
+      "parameters": 50240,
+      "weight_shape": [
+       64,
+       784
+      ],
+      "weight_l2": 9.41327522130461,
+      "weight_mean": -0.0038340408263487164,
+      "weight_std": 0.04184828423648999,
+      "bias_mean": 0.0016435171983175678,
+      "bias_std": 0.022424095443740032
+     },
+     {
+      "kind": "linear",
+      "name": "fc1",
+      "parameters": 650,
+      "weight_shape": [
+       10,
+       64
+      ],
+      "weight_l2": 3.21743290425154,
+      "weight_mean": -0.010924370820612239,
+      "weight_std": 0.1267101496252354,
+      "bias_mean": -0.03146266005933285,
+      "bias_std": 0.09398203657075042
+     }
+    ]
+   },
+   "structural_code_bytes": 1281,
+   "permutation": {
+    "function_max_abs_difference": 2.6645352591003757e-15,
+    "function_bitwise_identical": false,
+    "function_identical_to_rounding": true,
+    "note": "The permutation leaves the mathematical function unchanged.  It is not bitwise identical in floating point because the order of the accumulation over hidden units changes, so the rounding changes.",
+    "max_weight_change_per_layer": [
+     0.36929974891245365,
+     0.6965360343456268
+    ],
+    "weights_changed": true,
+    "canonical_fingerprint_original": "5e4fc49b14033c555f00f2a01f8de25c121cf262489f3fa69112d96f1f50303b",
+    "canonical_fingerprint_permuted": "5e4fc49b14033c555f00f2a01f8de25c121cf262489f3fa69112d96f1f50303b",
+    "canonical_forms_identical": true,
+    "raw_fingerprint_original": "f5f56ffc8c35e177f58fbc10d8b2eef7184a6090824f7ded28faa4bed34dbea7",
+    "raw_fingerprint_permuted": "54e5f7e8175b4efc455854662a929fdca4b27ce4bb2809e8765ddd6e8bdd2436",
+    "raw_fingerprints_differ": true,
+    "hidden_units": 64,
+    "equivalence_class_size_at_least": 126886932185884164103433389335161480802865516174545192198801894375214704230400000000000000
+   },
+   "motif_coverage": {
+    "sparse_units": 74,
+    "recovered_calls": 74,
+    "kind_histogram": {
+     "relu": 64,
+     "lin": 10
+    },
+    "motif_calls": {},
+    "motif_fraction": 0.0,
+    "round_trip_exact": true
+   }
+  },
   "mlp_bool": {
    "sizes": [
     4,
@@ -14,7 +184,7 @@
      4
     ],
     "parameters": 722,
-    "fingerprint": "64d49bdf38ade163cf4b7eeb8d5a8dba9d794cf439cb27c45f395029ff32befa",
+    "fingerprint": "626693b24577729897b5d992a27f51a84dcdac93ec4cb9899c71ba508b764924",
     "layers": [
      {
       "kind": "linear",
@@ -24,11 +194,11 @@
        32,
        4
       ],
-      "weight_l2": 3.2351820875851818,
-      "weight_mean": 0.018650148254891974,
-      "weight_std": 0.2853435587147679,
-      "bias_mean": -0.015487756820220966,
-      "bias_std": 0.0998783337811929
+      "weight_l2": 8.87284259361086,
+      "weight_mean": -0.0543852570845047,
+      "weight_std": 0.7823679146653136,
+      "bias_mean": 0.27454242791282013,
+      "bias_std": 0.36144634871388276
      },
      {
       "kind": "linear",
@@ -38,11 +208,11 @@
        16,
        32
       ],
-      "weight_l2": 6.851399644449405,
-      "weight_mean": -0.009732933139389388,
-      "weight_std": 0.30263547887669895,
-      "bias_mean": 0.008848151803249493,
-      "bias_std": 0.08650901622171937
+      "weight_l2": 22.87858471490662,
+      "weight_mean": 0.0798930468645267,
+      "weight_std": 1.0079387947041487,
+      "bias_mean": 0.23313834451255389,
+      "bias_std": 0.8770831473291791
      },
      {
       "kind": "linear",
@@ -52,31 +222,31 @@
        2,
        16
       ],
-      "weight_l2": 1.6767751284140957,
-      "weight_mean": -0.014083312475122511,
-      "weight_std": 0.2960800124744263,
-      "bias_mean": 0.03916110843420029,
-      "bias_std": 0.0049095675349235535
+      "weight_l2": 15.120066122564781,
+      "weight_mean": -0.703004218332353,
+      "weight_std": 2.5787686121417073,
+      "bias_mean": -0.014388096984475851,
+      "bias_std": 0.027933976147323847
      }
     ]
    },
-   "structural_code_bytes": 1293,
+   "structural_code_bytes": 1312,
    "permutation": {
-    "function_max_abs_difference": 4.440892098500626e-16,
+    "function_max_abs_difference": 4.547473508864641e-13,
     "function_bitwise_identical": false,
     "function_identical_to_rounding": true,
     "note": "The permutation leaves the mathematical function unchanged.  It is not bitwise identical in floating point because the order of the accumulation over hidden units changes, so the rounding changes.",
     "max_weight_change_per_layer": [
-     0.976230800151825,
-     1.4061325788497925,
+     3.8053301572799683,
+     7.577655076980591,
      0.0
     ],
     "weights_changed": true,
-    "canonical_fingerprint_original": "17cba2d0a71b9e5ad688b4a58b4aba302fa1ce8e7a144a911d1092a54dc82e3b",
-    "canonical_fingerprint_permuted": "17cba2d0a71b9e5ad688b4a58b4aba302fa1ce8e7a144a911d1092a54dc82e3b",
+    "canonical_fingerprint_original": "bd70f40c730224f960b45b708c29113f6724e9ccb852fde97fffaa2181ef25f1",
+    "canonical_fingerprint_permuted": "bd70f40c730224f960b45b708c29113f6724e9ccb852fde97fffaa2181ef25f1",
     "canonical_forms_identical": true,
-    "raw_fingerprint_original": "64d49bdf38ade163cf4b7eeb8d5a8dba9d794cf439cb27c45f395029ff32befa",
-    "raw_fingerprint_permuted": "833d357431b993b0c5b0dfb6fb99fc06d40b0d1a50be82e32775d8e01f00b586",
+    "raw_fingerprint_original": "626693b24577729897b5d992a27f51a84dcdac93ec4cb9899c71ba508b764924",
+    "raw_fingerprint_permuted": "a3447e435fb5860727e4bd622f143f921a0b51a57177123b7da6e2966d7a3119",
     "raw_fingerprints_differ": true,
     "hidden_units": 32,
     "equivalence_class_size_at_least": 263130836933693530167218012160000000
@@ -100,6 +270,38 @@
     "mismatches": 0,
     "exact": true,
     "compression_vs_parameters": 45.125
+   }
+  }
+ },
+ "null_control": {
+  "[784, 256, 128, 10]": {
+   "trials": 20,
+   "sizes": [
+    784,
+    256,
+    128,
+    10
+   ],
+   "mean_motif_fraction": 0.0,
+   "max_motif_fraction": 0.0,
+   "kind_histogram_total": {
+    "relu": 7680,
+    "lin": 200
+   }
+  },
+  "[4, 32, 16, 2]": {
+   "trials": 20,
+   "sizes": [
+    4,
+    32,
+    16,
+    2
+   ],
+   "mean_motif_fraction": 0.0,
+   "max_motif_fraction": 0.0,
+   "kind_histogram_total": {
+    "relu": 960,
+    "lin": 40
    }
   }
  }
