@@ -1,0 +1,91 @@
+{
+ "compiled": {
+  "units": 13,
+  "parameters": 31,
+  "source_calls": [
+   "constant",
+   "sub",
+   "abs",
+   "sub",
+   "abs",
+   "sub",
+   "abs"
+  ],
+  "recovered_calls": [
+   "constant",
+   "sub",
+   "abs",
+   "sub",
+   "abs",
+   "sub",
+   "abs"
+  ],
+  "call_sequence_identical": true,
+  "round_trip_exact": true,
+  "functional": {
+   "probes": 64,
+   "steps": 1,
+   "values_compared": 64,
+   "bitwise_equal": 64,
+   "bitwise_equal_fraction": 1.0,
+   "max_abs_error": 0.0,
+   "max_rel_error": 0.0,
+   "round_trip_exact": true
+  },
+  "outputs_on_domain": [
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  "outputs_are_parity": true
+ },
+ "distilled": {
+  "units": 50,
+  "parameters": 722,
+  "kind_histogram": {
+   "relu": 48,
+   "lin": 2
+  },
+  "motif_calls": {},
+  "round_trip_exact": true,
+  "outputs_on_domain": [
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0
+  ],
+  "agrees_with_compiled_on_all_16": true,
+  "max_difference": 0.0
+ },
+ "conclusion": {
+  "same_function": true,
+  "compiled_motif_calls": 7,
+  "distilled_motif_calls": 0,
+  "statement": "Both networks compute 4-bit parity.  The compiled one is decompiled exactly; the trained one, which computes the identical function, yields no motifs at all.  Decompilability belongs to the representation, not to the function."
+ }
+}

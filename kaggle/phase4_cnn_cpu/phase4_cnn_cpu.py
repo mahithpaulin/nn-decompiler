@@ -163,6 +163,89 @@ torch.save({"state_dict": wide.state_dict(), "train_seconds": time.time() - t0},
            f"{OUT_DIR}/cnn_mnist_wide.pt")
 save_npz(f"{OUT_DIR}/cnn_mnist_wide.npz", wide)
 
+# %% [code]
+# --- A model with room for oriented structure ------------------------------
+# A 3x3 first layer cannot express an oriented band-limited pattern: there are
+# not enough taps.  A 7x7 first layer can, which is what the semantic
+# decompile in phase 4 needs in order to be tested rather than assumed.
+
+
+class BigKernelCNN(nn.Module):
+    def __init__(self, num_classes=10):
+        super().__init__()
+        self.conv1 = nn.Conv2d(1, 32, 7, padding=3)
+        self.conv2 = nn.Conv2d(32, 64, 5, padding=2)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(64 * 7 * 7, 256)
+        self.fc2 = nn.Linear(256, num_classes)
+
+    def forward(self, x):
+        x = F.relu(self.conv1(x))
+        x = self.pool(x)
+        x = F.relu(self.conv2(x))
+        x = self.pool(x)
+        x = x.flatten(1)
+        x = F.relu(self.fc1(x))
+        return self.fc2(x)
+
+
+big = BigKernelCNN().to(device)
+print("big-kernel cnn parameters", sum(p.numel() for p in big.parameters()))
+opt3 = torch.optim.AdamW(big.parameters(), lr=1e-3, weight_decay=1e-4)
+BIG_EPOCHS = 4 if GPU else 3
+for epoch in range(BIG_EPOCHS):
+    tr_loss, tr_acc = run_epoch(big, train_loader, opt3, f"big{epoch}")
+    te_loss, te_acc = run_epoch(big, test_loader, None, f"big{epoch}")
+    print(f"big-kernel epoch {epoch}: train acc={tr_acc:.4f} | test acc={te_acc:.4f}")
+torch.save({"state_dict": big.state_dict(), "train_seconds": time.time() - t0}, f"{OUT_DIR}/cnn_mnist_bigkernel.pt")
+save_npz(f"{OUT_DIR}/cnn_mnist_bigkernel.npz", big)
+
+# %% [code]
+# --- A natural-image model --------------------------------------------------
+# MNIST digits are strokes on a flat field; a CIFAR-10 first layer is a much
+# fairer test of the "first layer learns oriented band-pass filters"
+# hypothesis, because natural images have oriented texture everywhere.
+
+from torchvision import datasets as tvdatasets
+
+cifar_tf = tvdatasets.Compose([tvdatasets.ToTensor(), tvdatasets.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))])
+cifar_train = tvdatasets.CIFAR10("/kaggle/working/data", train=True, download=True, transform=cifar_tf)
+cifar_test = tvdatasets.CIFAR10("/kaggle/working/data", train=False, download=True, transform=cifar_tf)
+cifar_train_loader = DataLoader(cifar_train, batch_size=256, shuffle=True, num_workers=2)
+cifar_test_loader = DataLoader(cifar_test, batch_size=512, shuffle=False, num_workers=2)
+print("cifar10", len(cifar_train), len(cifar_test))
+
+
+class ColorCNN(nn.Module):
+    def __init__(self, num_classes=10):
+        super().__init__()
+        self.conv1 = nn.Conv2d(3, 32, 7, padding=3)
+        self.conv2 = nn.Conv2d(32, 64, 5, padding=2)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(64 * 8 * 8, 256)
+        self.fc2 = nn.Linear(256, num_classes)
+
+    def forward(self, x):
+        x = F.relu(self.conv1(x))
+        x = self.pool(x)
+        x = F.relu(self.conv2(x))
+        x = self.pool(x)
+        x = x.flatten(1)
+        x = F.relu(self.fc1(x))
+        return self.fc2(x)
+
+
+color = ColorCNN().to(device)
+print("color cnn parameters", sum(p.numel() for p in color.parameters()))
+opt4 = torch.optim.AdamW(color.parameters(), lr=1e-3, weight_decay=1e-4)
+CIFAR_EPOCHS = 4 if GPU else 3
+for epoch in range(CIFAR_EPOCHS):
+    tr_loss, tr_acc = run_epoch(color, cifar_train_loader, opt4, f"cifar{epoch}")
+    te_loss, te_acc = run_epoch(color, cifar_test_loader, None, f"cifar{epoch}")
+    print(f"cifar epoch {epoch}: train acc={tr_acc:.4f} | test acc={te_acc:.4f}")
+torch.save({"state_dict": color.state_dict()}, f"{OUT_DIR}/cnn_cifar10.pt")
+save_npz(f"{OUT_DIR}/cnn_cifar10.npz", color)
+
 summary = {
     "torch": torch.__version__,
     "device": torch.cuda.get_device_name(0) if GPU else "cpu",
@@ -171,6 +254,8 @@ summary = {
             "test_acc": history[-1]["test_acc"], "train_seconds": train_seconds},
     "wide_cnn": {"parameters": sum(p.numel() for p in wide.parameters()),
                  "train_seconds": time.time() - t0},
+    "big_kernel_cnn": {"parameters": sum(p.numel() for p in big.parameters())},
+    "color_cnn": {"parameters": sum(p.numel() for p in color.parameters())},
 }
 with open(f"{OUT_DIR}/phase4_summary.json", "w") as fh:
     json.dump(summary, fh, indent=1)

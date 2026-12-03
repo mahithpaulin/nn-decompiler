@@ -1,0 +1,71 @@
+[{"stream_name":"stderr","time":12.520027276,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":12.520242017,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":14.115285188,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.115325717,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.11533127,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.115335477,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.07461939,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":15.074659237,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":15.074664377,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":15.074668182,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.240410571,"data":"=== environment ===\n"}
+,{"stream_name":"stdout","time":22.24045305,"data":"torch 2.11.0+cpu cuda None available False\n"}
+,{"stream_name":"stdout","time":22.240459096,"data":"running on CPU with 4 threads\n"}
+,{"stream_name":"stdout","time":22.2404635,"data":"NOTE: no GPU in this session -- the GPU claim is established by the\n"}
+,{"stream_name":"stdout","time":22.240467893,"data":"separate smoke kernel, not by this one.\n"}
+,{"stream_name":"stderr","time":30.974335045,"data":"\r  0%|          | 0.00/9.91M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":31.085103709,"data":"\r  0%|          | 0.00/9.91M [00:00\u003c?, ?B/s]\r 13%|█▎        | 1.25M/9.91M [00:00\u003c00:00, 11.3MB/s]\n"}
+,{"stream_name":"stderr","time":31.154965445,"data":"\r 13%|█▎        | 1.25M/9.91M [00:00\u003c00:00, 11.3MB/s]\r100%|██████████| 9.91M/9.91M [00:00\u003c00:00, 55.6MB/s]\n"}
+,{"stream_name":"stderr","time":31.174833368,"data":"\r100%|██████████| 9.91M/9.91M [00:00\u003c00:00, 55.6MB/s]\n"}
+,{"stream_name":"stderr","time":31.174872545,"data":"\n"}
+,{"stream_name":"stderr","time":31.174877464,"data":"\n"}
+,{"stream_name":"stderr","time":31.820794611,"data":"\r  0%|          | 0.00/28.9k [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":31.839704836,"data":"\r  0%|          | 0.00/28.9k [00:00\u003c?, ?B/s]\r100%|██████████| 28.9k/28.9k [00:00\u003c00:00, 1.72MB/s]\n"}
+,{"stream_name":"stderr","time":32.021648565,"data":"\r100%|██████████| 28.9k/28.9k [00:00\u003c00:00, 1.72MB/s]\n"}
+,{"stream_name":"stderr","time":32.021711955,"data":"\n"}
+,{"stream_name":"stderr","time":32.021718083,"data":"\n"}
+,{"stream_name":"stderr","time":32.034646746,"data":"\r  0%|          | 0.00/1.65M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":32.146841508,"data":"\r  0%|          | 0.00/1.65M [00:00\u003c?, ?B/s]\r 40%|███▉      | 655k/1.65M [00:00\u003c00:00, 5.93MB/s]\n"}
+,{"stream_name":"stderr","time":32.186941366,"data":"\r 40%|███▉      | 655k/1.65M [00:00\u003c00:00, 5.93MB/s]\r100%|██████████| 1.65M/1.65M [00:00\u003c00:00, 11.0MB/s]\n"}
+,{"stream_name":"stderr","time":32.236369965,"data":"\r100%|██████████| 1.65M/1.65M [00:00\u003c00:00, 11.0MB/s]\n"}
+,{"stream_name":"stderr","time":32.236424013,"data":"\n"}
+,{"stream_name":"stderr","time":32.236428919,"data":"\n"}
+,{"stream_name":"stderr","time":32.692616577,"data":"\r  0%|          | 0.00/4.54k [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":32.693974111,"data":"\r  0%|          | 0.00/4.54k [00:00\u003c?, ?B/s]\r100%|██████████| 4.54k/4.54k [00:00\u003c00:00, 6.22MB/s]\n"}
+,{"stream_name":"stdout","time":32.870063228,"data":"mnist 60000 10000\n"}
+,{"stream_name":"stderr","time":32.871087803,"data":"\r100%|██████████| 4.54k/4.54k [00:00\u003c00:00, 6.22MB/s]\n"}
+,{"stream_name":"stderr","time":32.871134709,"data":"\n"}
+,{"stream_name":"stderr","time":32.871142145,"data":"\n"}
+,{"stream_name":"stdout","time":32.99334673,"data":"cnn parameters 824458\n"}
+,{"stream_name":"stderr","time":32.994406892,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:1118: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.\n"}
+,{"stream_name":"stderr","time":32.994442896,"data":"  super().__init__(loader)\n"}
+,{"stream_name":"stderr","time":32.994447743,"data":"\n"}
+,{"stream_name":"stderr","time":32.994451866,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:1118: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.\n"}
+,{"stream_name":"stderr","time":32.994456241,"data":"  super().__init__(loader)\n"}
+,{"stream_name":"stderr","time":34.055309542,"data":"/tmp/ipykernel_16/65092863.py:43: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":34.05535093,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":34.055355562,"data":"  loss_sum += float(loss) * len(xb)\n"}
+,{"stream_name":"stderr","time":34.055358947,"data":"\n"}
+,{"stream_name":"stderr","time":34.055361953,"data":"/tmp/ipykernel_16/65092863.py:43: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":34.055365492,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":34.055369382,"data":"  loss_sum += float(loss) * len(xb)\n"}
+,{"stream_name":"stdout","time":84.074441023,"data":"epoch 0: train loss=0.2068 acc=0.9374 | test loss=0.0583 acc=0.9817\n"}
+,{"stream_name":"stdout","time":132.242180315,"data":"epoch 1: train loss=0.0531 acc=0.9836 | test loss=0.0357 acc=0.9878\n"}
+,{"stream_name":"stdout","time":179.389934481,"data":"epoch 2: train loss=0.0369 acc=0.9886 | test loss=0.0365 acc=0.9882\n"}
+,{"stream_name":"stdout","time":179.389969945,"data":"training seconds 146.2\n"}
+,{"stream_name":"stdout","time":179.404828742,"data":"wide cnn parameters 1554954\n"}
+,{"stream_name":"stdout","time":336.343772071,"data":"wide epoch 0: train acc=0.9376 | test acc=0.9891\n"}
+,{"stream_name":"stdout","time":336.500695188,"data":"big-kernel cnn parameters 858506\n"}
+,{"stream_name":"stdout","time":407.078745649,"data":"big-kernel epoch 0: train acc=0.9419 | test acc=0.9861\n"}
+,{"stream_name":"stdout","time":477.424328575,"data":"big-kernel epoch 1: train acc=0.9854 | test acc=0.9876\n"}
+,{"stream_name":"stdout","time":547.419795256,"data":"big-kernel epoch 2: train acc=0.9891 | test acc=0.9894\n"}
+,{"stream_name":"stdout","time":547.419842477,"data":"PHASE4_SUMMARY {\"torch\": \"2.11.0+cpu\", \"device\": \"cpu\", \"gpu_used\": false, \"cnn\": {\"parameters\": 824458, \"test_acc\": 0.9882, \"train_seconds\": 146.21433115005493}, \"wide_cnn\": {\"parameters\": 1554954, \"train_seconds\": 368.01195526123047}, \"big_kernel_cnn\": {\"parameters\": 858506}}\n"}
+,{"stream_name":"stderr","time":552.079026277,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":552.079067645,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":552.304520217,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":552.304558239,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":553.231652515,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":553.332676931,"data":"[NbConvertApp] Writing 17797 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":556.569181921,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":557.249952843,"data":"[NbConvertApp] Writing 329334 bytes to __results__.html\n"}
+]

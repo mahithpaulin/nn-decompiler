@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from nndec.dense import DenseLayer, DenseNet, emit_numpy_forward, save_weights_npz, structural_report  # noqa: E402
+from nndec.filters import describe_layer_semantics, fit_gabor  # noqa: E402
 
 OUT = ROOT / "results" / "phase4"
 CKPT = ROOT / "results" / "checkpoints" / "phase4"
@@ -125,52 +126,6 @@ def maxpool(x: np.ndarray, size: int) -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def fit_gabor(filter2d: np.ndarray) -> Dict:
-    """Fit a 2-D Gabor to a filter and report the residual.
-
-    g(x, y) = A * exp(-(x'^2 / (2 sx^2) + y'^2 / (2 sy^2))) * cos(2 pi (fx x + fy y) + phi)
-
-    The orientation and spatial frequency are read off the Fourier magnitude
-    of the filter, which is where a band-limited oriented pattern puts its
-    energy.  The amplitude, phase and envelope widths are then fitted by
-    coordinate descent on the residual.
-    """
-    kh, kw = filter2d.shape
-    yy, xx = np.mgrid[0:kh, 0:kw]
-    cx, cy = (kw - 1) / 2.0, (kh - 1) / 2.0
-
-    # Fourier peak -> orientation and frequency
-    fft = np.fft.fftshift(np.abs(np.fft.fft2(filter2d)))
-    peak = np.unravel_index(np.argmax(fft), fft.shape)
-    fy = peak[0] - kh // 2
-    fx = peak[1] - kw // 2
-    if fx == 0 and fy == 0:
-        fx, fy = 1, 0
-    norm = np.hypot(fx, fy)
-    ux, uy = fx / norm, fy / norm  # direction of the grating
-    orientation = float(np.degrees(np.arctan2(uy, ux)))
-    frequency = float(norm / max(kh, kw))
-
-    best = None
-    for amp in np.linspace(0.5, 4.0, 8):
-        for sx in np.linspace(1.0, 6.0, 6):
-            for sy in np.linspace(1.0, 6.0, 6):
-                for phase in np.linspace(0, 2 * np.pi, 13, endpoint=False):
-                    envelope = np.exp(-(((xx - cx) * ux + (yy - cy) * uy) ** 2) / (2 * sx**2)
-                                      - ((-(xx - cx) * uy + (yy - cy) * ux) ** 2) / (2 * sy**2))
-                    g = amp * envelope * np.cos(2 * np.pi * frequency * ((xx - cx) * ux + (yy - cy) * uy) + phase)
-                    err = float(np.sqrt(np.mean((g - filter2d) ** 2)))
-                    if best is None or err < best["rmse"]:
-                        best = {"amplitude": float(amp), "sigma_parallel": float(sx), "sigma_perp": float(sy),
-                                "phase": float(phase), "rmse": err}
-    energy = float(np.sum(filter2d**2))
-    best["relative_rmse"] = best["rmse"] / (float(np.sqrt(np.mean(filter2d**2))) + 1e-12)
-    best["orientation_deg"] = orientation
-    best["frequency_cycles_per_pixel"] = frequency
-    best["filter_energy"] = energy
-    return best
-
-
 def gabor_code(fits: List[Dict]) -> str:
     """Emit the parametric description as code."""
     lines = [
@@ -226,6 +181,18 @@ def main():
             {"kind": "relu", "name": "relu3"},
             {"kind": "linear", "name": "fc2", "weight": "fc2_weight", "bias": "fc2_bias"},
         ],
+        "cnn_mnist_bigkernel": [
+            {"kind": "conv2d", "name": "conv1", "weight": "conv1_weight", "bias": "conv1_bias", "kernel": [7, 7], "stride": [1, 1], "padding": [3, 3]},
+            {"kind": "relu", "name": "relu1"},
+            {"kind": "maxpool", "name": "pool1", "size": 2},
+            {"kind": "conv2d", "name": "conv2", "weight": "conv2_weight", "bias": "conv2_bias", "kernel": [5, 5], "stride": [1, 1], "padding": [2, 2]},
+            {"kind": "relu", "name": "relu2"},
+            {"kind": "maxpool", "name": "pool2", "size": 2},
+            {"kind": "flatten", "name": "flatten"},
+            {"kind": "linear", "name": "fc1", "weight": "fc1_weight", "bias": "fc1_bias"},
+            {"kind": "relu", "name": "relu3"},
+            {"kind": "linear", "name": "fc2", "weight": "fc2_weight", "bias": "fc2_bias"},
+        ],
         "cnn_mnist_wide": [
             {"kind": "conv2d", "name": "conv1", "weight": "conv1_weight", "bias": "conv1_bias", "kernel": [3, 3], "stride": [1, 1], "padding": [1, 1]},
             {"kind": "relu", "name": "relu1"},
@@ -270,23 +237,39 @@ def main():
         # 2. Gabor description of the first conv layer
         conv1 = net.layers[0]
         if conv1.weight is not None and conv1.weight.ndim == 4:
-            fits = []
-            for i in range(conv1.weight.shape[0]):
-                fits.append(fit_gabor(conv1.weight[i, 0]))
+            filters = conv1.weight[:, 0]
+            fits = [fit_gabor(filters[i]) for i in range(filters.shape[0])]
             (OUT / f"{name}_gabors.py").write_text(gabor_code(fits))
             rel = [f["relative_rmse"] for f in fits]
+            band = [f for f in fits if f["is_band_limited"]]
+            band_rel = [f["relative_rmse"] for f in band]
+            semantics = describe_layer_semantics(filters)
             entry["gabor"] = {
                 "filters": len(fits),
-                "raw_parameters": int(sum(conv1.weight[i].size for i in range(conv1.weight.shape[0]))),
+                "raw_parameters": int(filters.size),
                 "parametric_parameters": 6 * len(fits),
                 "mean_relative_rmse": float(np.mean(rel)),
                 "median_relative_rmse": float(np.median(rel)),
                 "best_relative_rmse": float(np.min(rel)),
                 "worst_relative_rmse": float(np.max(rel)),
-                "orientations_deg": [round(f["orientation_deg"], 1) for f in fits[:16]],
-                "frequencies": [round(f["frequency_cycles_per_pixel"], 3) for f in fits[:16]],
+                "band_limited_filters": len(band),
+                "band_limited_mean_relative_rmse": float(np.mean(band_rel)) if band_rel else None,
+                "mean_spectral_peak_ratio": float(np.mean([f["spectral_peak_ratio"] for f in fits])),
+                "mean_spectral_concentration_top3": float(np.mean([f["spectral_concentration_top3"] for f in fits])),
                 "per_filter": fits,
             }
+            entry["haar_semantics"] = {
+                "filters": semantics["filters"],
+                "kernel_size": semantics["kernel_size"],
+                "mean_energy_in_top3_dct": semantics["mean_energy_in_top3_dct"],
+                "median_energy_in_top3_dct": semantics["median_energy_in_top3_dct"],
+                "dominant_template_histogram": semantics["dominant_template_histogram"],
+                "mean_residual_energy_after_dominant": semantics["mean_residual_energy_after_dominant"],
+                "max_dct_inverse_error": semantics["max_dct_inverse_error"],
+                "raw_parameters": int(filters.size),
+                "description_parameters_at_k3": 3 * semantics["filters"],
+            }
+            (OUT / f"{name}_filter_semantics.json").write_text(json.dumps(semantics, indent=1))
 
         # 3. motif coverage on the convolutional filters
         from nndec.decompile import decompile
@@ -314,8 +297,11 @@ def main():
 
         report["models"][name] = entry
         g = entry.get("gabor", {})
+        h = entry.get("haar_semantics", {})
         print(f"[{name}] params={entry['parameters']} code_bytes={entry['recovered_code_bytes']} "
-              f"gabor_mean_rel_rmse={g.get('mean_relative_rmse')} motifs={entry['motif_coverage']['kind_histogram']}")
+              f"gabor_rel_rmse={g.get('mean_relative_rmse')} band_limited={g.get('band_limited_filters')}/{g.get('filters')} "
+              f"dct_top3_energy={h.get('mean_energy_in_top3_dct')} "
+              f"haar_inv_err={h.get('max_dct_inverse_error')} motifs={entry['motif_coverage']['kind_histogram']}")
 
     (OUT / "phase4_report.json").write_text(json.dumps(report, indent=1))
     print("\nartifacts in", OUT)

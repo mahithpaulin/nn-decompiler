@@ -1,0 +1,17 @@
+{
+ "torch": "2.11.0+cpu",
+ "device": "cpu",
+ "gpu_used": false,
+ "cnn": {
+  "parameters": 824458,
+  "test_acc": 0.9882,
+  "train_seconds": 146.21433115005493
+ },
+ "wide_cnn": {
+  "parameters": 1554954,
+  "train_seconds": 368.01195526123047
+ },
+ "big_kernel_cnn": {
+  "parameters": 858506
+ }
+}
