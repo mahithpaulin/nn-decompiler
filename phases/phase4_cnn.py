@@ -27,6 +27,7 @@ reproduce behaviour.  This phase measures both.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 import time
@@ -74,6 +75,26 @@ def cnn_from_npz(path: Path, spec: List[dict], input_shape) -> DenseNet:
         else:
             layers.append(DenseLayer(kind=kind, name=entry["name"], meta=entry))
     return DenseNet(layers=layers, input_shape=input_shape, name=path.stem)
+
+
+def weight_dict(net: DenseNet) -> Dict[str, np.ndarray]:
+    """The weight dictionary the emitted module expects."""
+    w: Dict[str, np.ndarray] = {}
+    idx = 0
+    for layer in net.layers:
+        idx += 1
+        if layer.weight is not None:
+            w[str(idx)] = layer.weight
+            w[f"{idx}b"] = layer.bias
+    return w
+
+
+def load_emitted(path: Path):
+    """Import a generated module from disk, so the *artifact* is what runs."""
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def numpy_forward(net: DenseNet, x: np.ndarray) -> np.ndarray:
@@ -193,6 +214,18 @@ def main():
             {"kind": "relu", "name": "relu3"},
             {"kind": "linear", "name": "fc2", "weight": "fc2_weight", "bias": "fc2_bias"},
         ],
+        "cnn_cifar10": [
+            {"kind": "conv2d", "name": "conv1", "weight": "conv1_weight", "bias": "conv1_bias", "kernel": [7, 7], "stride": [1, 1], "padding": [3, 3]},
+            {"kind": "relu", "name": "relu1"},
+            {"kind": "maxpool", "name": "pool1", "size": 2},
+            {"kind": "conv2d", "name": "conv2", "weight": "conv2_weight", "bias": "conv2_bias", "kernel": [5, 5], "stride": [1, 1], "padding": [2, 2]},
+            {"kind": "relu", "name": "relu2"},
+            {"kind": "maxpool", "name": "pool2", "size": 2},
+            {"kind": "flatten", "name": "flatten"},
+            {"kind": "linear", "name": "fc1", "weight": "fc1_weight", "bias": "fc1_bias"},
+            {"kind": "relu", "name": "relu3"},
+            {"kind": "linear", "name": "fc2", "weight": "fc2_weight", "bias": "fc2_bias"},
+        ],
         "cnn_mnist_wide": [
             {"kind": "conv2d", "name": "conv1", "weight": "conv1_weight", "bias": "conv1_bias", "kernel": [3, 3], "stride": [1, 1], "padding": [1, 1]},
             {"kind": "relu", "name": "relu1"},
@@ -216,7 +249,8 @@ def main():
         if not path.exists():
             print(f"[{name}] checkpoint not present yet ({path}); skipping")
             continue
-        net = cnn_from_npz(path, spec, (1, 28, 28))
+        shape = (3, 32, 32) if name == "cnn_cifar10" else (1, 28, 28)
+        net = cnn_from_npz(path, spec, shape)
         entry: Dict = {
             "parameters": net.parameter_count(),
             "structural": structural_report(net),
@@ -229,15 +263,20 @@ def main():
         entry["decompile_seconds"] = round(time.time() - t0, 3)
         entry["recovered_code_bytes"] = len(code.encode())
 
-        x = rng.normal(0, 1, size=(8, 1, 28, 28))
+        # The *generated artifact* is executed here, not an in-process copy of
+        # the same arithmetic: that is what makes the round trip meaningful.
+        x = rng.normal(0, 1, size=(8,) + shape)
         ref = numpy_forward(net, x)
-        entry["forward_max_abs_error"] = float(np.max(np.abs(ref)))
-        entry["forward_output_shape"] = list(ref.shape)
+        emitted = load_emitted(OUT / f"{name}_recovered.py")
+        got = emitted.forward(x, weight_dict(net))
+        entry["forward_max_abs_error"] = float(np.max(np.abs(got - ref)))
+        entry["forward_output_shape"] = list(got.shape)
+        entry["forward_argmax_agreement"] = float(np.mean(got.argmax(1) == ref.argmax(1)))
 
         # 2. Gabor description of the first conv layer
         conv1 = net.layers[0]
         if conv1.weight is not None and conv1.weight.ndim == 4:
-            filters = conv1.weight[:, 0]
+            filters = conv1.weight[:, 0] if conv1.weight.shape[1] == 1 else conv1.weight.mean(axis=1)
             fits = [fit_gabor(filters[i]) for i in range(filters.shape[0])]
             (OUT / f"{name}_gabors.py").write_text(gabor_code(fits))
             rel = [f["relative_rmse"] for f in fits]
@@ -291,9 +330,32 @@ def main():
             "round_trip_exact": prog.segmentation_exact,
         }
 
-        # 4. round-trip utility: the decompiled program classifies the test set
+        # 4. round-trip utility: the decompiled program classifies real digits
         entry["weights_saved"] = str(OUT / f"{name}_weights.npz")
         save_weights_npz(net, entry["weights_saved"])
+
+        sample_path = CKPT / "mnist_test_sample.npz"
+        if sample_path.exists():
+            data = np.load(sample_path)
+            xs, ys = data["x"], data["y"]
+            if xs.shape[1:] != tuple(shape):
+                print(f"  [{name}] skipped test sample: model wants {shape}, sample is {xs.shape[1:]}")
+                xs = None
+        else:
+            xs = None
+        if xs is not None:
+            logits = emitted.forward(xs, weight_dict(net))
+            ref_logits = numpy_forward(net, xs)
+            preds = logits.argmax(1)
+            entry["test_sample"] = {
+                "n": int(len(ys)),
+                "decompiled_accuracy": float(np.mean(preds == ys)),
+                "reference_accuracy": float(np.mean(ref_logits.argmax(1) == ys)),
+                "prediction_agreement": float(np.mean(preds == ref_logits.argmax(1))),
+                "logit_max_abs_error": float(np.max(np.abs(logits - ref_logits))),
+            }
+            print(f"  [{name}] decompiled program accuracy on {len(ys)} test digits: "
+                  f"{entry['test_sample']['decompiled_accuracy']:.4f}")
 
         report["models"][name] = entry
         g = entry.get("gabor", {})

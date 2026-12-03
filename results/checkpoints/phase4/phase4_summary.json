@@ -5,13 +5,16 @@
  "cnn": {
   "parameters": 824458,
   "test_acc": 0.9882,
-  "train_seconds": 146.21433115005493
+  "train_seconds": 152.78460812568665
  },
  "wide_cnn": {
   "parameters": 1554954,
-  "train_seconds": 368.01195526123047
+  "train_seconds": 2394.5792870521545
  },
  "big_kernel_cnn": {
   "parameters": 858506
+ },
+ "color_cnn": {
+  "parameters": 278762
  }
 }

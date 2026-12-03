@@ -127,6 +127,19 @@ torch.save({"state_dict": model.state_dict(), "history": history, "train_seconds
             "classes": 10}, f"{OUT_DIR}/cnn_mnist.pt")
 save_npz(f"{OUT_DIR}/cnn_mnist.npz", model)
 
+# A labelled sample of the test set, so the phone can check that the
+# *decompiled program* (not just the torch model) predicts the right labels.
+sample_x, sample_y = [], []
+for i, (xb, yb) in enumerate(test_loader):
+    sample_x.append(xb.numpy())
+    sample_y.append(yb.numpy())
+    if i >= 1:
+        break
+np.savez_compressed(f"{OUT_DIR}/mnist_test_sample.npz",
+                    x=np.concatenate(sample_x)[:512].astype(np.float32),
+                    y=np.concatenate(sample_y)[:512].astype(np.int64))
+print("saved mnist test sample")
+
 # A second, deliberately wider model: the point of phase 4 is scale.
 class WideCNN(nn.Module):
     def __init__(self, num_classes=10):
@@ -207,8 +220,9 @@ save_npz(f"{OUT_DIR}/cnn_mnist_bigkernel.npz", big)
 # hypothesis, because natural images have oriented texture everywhere.
 
 from torchvision import datasets as tvdatasets
+from torchvision import transforms as tvtransforms
 
-cifar_tf = tvdatasets.Compose([tvdatasets.ToTensor(), tvdatasets.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))])
+cifar_tf = tvtransforms.Compose([tvtransforms.ToTensor(), tvtransforms.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))])
 cifar_train = tvdatasets.CIFAR10("/kaggle/working/data", train=True, download=True, transform=cifar_tf)
 cifar_test = tvdatasets.CIFAR10("/kaggle/working/data", train=False, download=True, transform=cifar_tf)
 cifar_train_loader = DataLoader(cifar_train, batch_size=256, shuffle=True, num_workers=2)
@@ -219,11 +233,11 @@ print("cifar10", len(cifar_train), len(cifar_test))
 class ColorCNN(nn.Module):
     def __init__(self, num_classes=10):
         super().__init__()
-        self.conv1 = nn.Conv2d(3, 32, 7, padding=3)
-        self.conv2 = nn.Conv2d(32, 64, 5, padding=2)
+        self.conv1 = nn.Conv2d(3, 16, 7, padding=3)
+        self.conv2 = nn.Conv2d(16, 32, 5, padding=2)
         self.pool = nn.MaxPool2d(2, 2)
-        self.fc1 = nn.Linear(64 * 8 * 8, 256)
-        self.fc2 = nn.Linear(256, num_classes)
+        self.fc1 = nn.Linear(32 * 8 * 8, 128)
+        self.fc2 = nn.Linear(128, num_classes)
 
     def forward(self, x):
         x = F.relu(self.conv1(x))
@@ -238,7 +252,7 @@ class ColorCNN(nn.Module):
 color = ColorCNN().to(device)
 print("color cnn parameters", sum(p.numel() for p in color.parameters()))
 opt4 = torch.optim.AdamW(color.parameters(), lr=1e-3, weight_decay=1e-4)
-CIFAR_EPOCHS = 4 if GPU else 3
+CIFAR_EPOCHS = 3 if GPU else 2
 for epoch in range(CIFAR_EPOCHS):
     tr_loss, tr_acc = run_epoch(color, cifar_train_loader, opt4, f"cifar{epoch}")
     te_loss, te_acc = run_epoch(color, cifar_test_loader, None, f"cifar{epoch}")
