@@ -587,7 +587,13 @@ python3 phases/phase2_complex.py
 python3 phases/phase3_mlp.py                  # needs results/checkpoints/phase3
 python3 phases/phase3b_compiled_vs_distilled.py   # representation vs function
 python3 phases/phase4_cnn.py                  # needs results/checkpoints/phase4
+python3 tests/test_report_numbers.py          # every number in this report is checked
 ```
+
+`tests/test_report_numbers.py` is the guard on this document: it re-reads the
+artifacts in `results/` and asserts that the figures quoted above are the
+figures measured, so a re-run that changes a number cannot leave the report
+quietly wrong.
 
 The upstream HARDWIRED checkout used as the target is at
 `~/work/hardwired-ref` (cloned from `Nishimura-Katsuo/hardwired`).
