@@ -503,6 +503,7 @@ model, expressed in the same sparse wire format as the HARDWIRED brain:
 | `cnn_mnist` | 32 | 32 | **0** (all generic `relu`) |
 | `cnn_mnist_bigkernel` | 32 | 32 | **0** |
 | `cnn_mnist_wide` | 64 | 64 | **0** |
+| `cnn_cifar10` | 16 | 16 | **0** |
 
 Same conclusion as phase 3, now on image models: a trained convolution is not
 a circuit.
@@ -515,6 +516,12 @@ a circuit.
 | Kaggle GPU | *reserved, never granted* | `nndec-smoke` and `nndec-gpu-smoke` stayed `QUEUED` for the whole project; the GPU-session limit was reached by the account's own queued kernels |
 | Termux phone | orchestration, polling, decompilation, analysis | no training was run locally |
 | GitHub Actions | unused — the CPU kernels were sufficient and cheaper to reason about | — |
+
+Status recorded 2026-12-03: both GPU smoke kernels were still `QUEUED` after
+~2.5 h, so the GPU path of this project is **unproven**. The pipeline
+(`tools/kaggle-pipeline.sh`) is left watching: if a session is granted it
+pushes the GPU version of the phase-4 kernel and records the run id here. No
+result in this report depends on it.
 
 ---
 
@@ -554,6 +561,13 @@ statement: a decompile of a trained network is an *encoding*, not a
 *simplification*, unless the network happens to be compressible. The phase-3
 truth table is the exception that proves the rule — it is short because the
 *domain* is finite (16 points), not because the network was compressible.
+
+The phase-4 numbers are the same statement in image form: 824,458 parameters
+decompile to a 1,578-byte program, and the program is exact — but the 824,458
+numbers still have to travel with it. The only honest compression in the
+project came from a *finite domain* (16 points → a 16-entry table, 45.1×
+fewer numbers than the network's 722 weights), never from trained weights
+themselves.
 
 **7.4 Program equivalence is undecidable in general.** Deciding whether an
 arbitrary program computes the same function as a given network is a special
