@@ -1,6 +1,6 @@
 {
-  "id": "mahithpaulin/nndec-phase4-cnn",
-  "title": "NNDec Phase4 CNN",
+  "id": "mahithpaulin/nndec-gpu-smoke",
+  "title": "Nndec Gpu Smoke",
   "code_file": "phase4_cnn.ipynb",
   "language": "python",
   "kernel_type": "notebook",

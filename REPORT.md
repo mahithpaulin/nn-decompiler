@@ -12,6 +12,34 @@ from `results/` and every number has a command that regenerates it.
 
 ---
 
+## The win, in one page
+
+**We did not just show that a network can sometimes be read back. We built the
+exact inverse of a real compiler, and then we found the precise line where
+inversion stops being possible — and proved it.**
+
+| | claim | evidence |
+| --- | --- | --- |
+| 1 | **The HARDWIRED compiler is invertible.** | The upstream brain (603 units, 1,706 parameters) decompiles to the **original 175 helper calls, in order, with identical arguments** — recovered from the weights alone, with no access to the unit names, no examples and no search. The emitted standalone code is **100% bitwise equal** to the original network on 4,800 probed values. |
+| 2 | **This is not a one-off lucky example.** | A random corpus of **200 circuits / 4,921 helper calls**: 200/200 wire-exact, 200/200 bit-exact when re-executed, 189/200 with the identical call *label* (the other 11 are the same computation under a more specific name). |
+| 3 | **The inverse is a theorem, not a curve fit.** | Theorem 1: the forward compiler `C` is injective up to relabelling, each helper's contiguous footprint identifies it uniquely, and the decompiler `D` satisfies `C(D(N)) = N` exactly for every `N` in the image of `C`. |
+| 4 | **The line is sharp: representation, not function.** | Two networks computing the *identical* 4-bit parity function (max difference **0.0**): the compiled one decompiles to **7 original calls**; the trained one yields **0** motifs. Dependability belongs to how the network was made. |
+| 5 | **Trained weights contain no program to recover.** | Motif rate **0.0** on every trained MLP and every trained convolution — identical to the random-weight null control, so the recogniser is sensitive to designed structure and blind to weight statistics. Reporting motifs here would be hallucinating. |
+| 6 | **"The original program" of a trained net is not a well-defined object.** | Permuting hidden units leaves the function unchanged and changes the code: ≥ H! programs per function (**32! = 2.63e35** for the parity MLP). Measured: function identical to rounding, raw fingerprints differ, **canonical forms identical** — so a decompiler can be exact about *which function* it recovered. |
+| 7 | **Short code cannot replace many numbers, in general.** | Dimension argument: a program with `k` constants cannot cover a network family of dimension `N` unless `k ≥ N`. So decompiling trained weights is an *encoding*, not a *simplification* — the one exception is a finite domain (16-point truth table, **45.1× fewer numbers** than the network's 722 weights). |
+| 8 | **The output is a working model, not a transcription.** | The decompiled CNN is a **1,578-byte program** for 824,458 parameters that classifies **real digits at the original model's accuracy** (99.02% / 99.22% / 98.44%), prediction agreement **1.000**, max logit error **0.0**. |
+| 9 | **We killed our own favourite hypothesis.** | "CNN first layers learn Gabor filters" was fitted and **rejected**: relative RMSE 0.645–0.911, 0–2 band-limited filters out of 16–64. Three controls (3×3→7×7, MNIST→CIFAR-10, and a fixed spectral threshold) all rule out the easy explanations. The weaker true statement (dominant edge template; 3 DCT coefficients carry ~78% of each filter) is what the report claims. |
+| 10 | **The report cannot drift from the data.** | `tests/test_report_numbers.py` re-reads every artifact and asserts the figures quoted in this document are the figures measured (70+ assertions, all passing). |
+
+The one-line version: **a decompiler is a property of a family of networks, not of
+networks in general.** Against the family HARDWIRED's compiler produces, exact
+recovery is possible and is demonstrated. Against arbitrary trained weights,
+"the original program" is either undefined (many programs, one function) or
+absent (no program there at all) — and this project says which is which, with
+measurements.
+
+---
+
 ## 0. Summary of outcomes
 
 | Phase | Question | Result |
