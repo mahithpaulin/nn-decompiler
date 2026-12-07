@@ -1,0 +1,28 @@
+{
+ "batch_1": {
+  "torch_fp32_seconds": 0.000539696100000242,
+  "numpy_fp64_einsum_seconds": 0.003343574199999466,
+  "numpy_fp32_matmul_seconds": 0.002467765500000496,
+  "torch_speedup_over_emitted_program": 6.195290645972737,
+  "torch_speedup_over_optimised_program": 4.572509417798997,
+  "optimised_program_speedup_over_emitted": 1.3548994829528145,
+  "emitted_program_max_abs_error_vs_torch": 8.172988477106458e-07,
+  "optimised_program_max_abs_error_vs_torch": 8.17298848154735e-07,
+  "prediction_agreement_emitted": 1.0,
+  "prediction_agreement_optimised": 1.0,
+  "threads": 2
+ },
+ "batch_64": {
+  "torch_fp32_seconds": 0.01385587689999852,
+  "numpy_fp64_einsum_seconds": 0.2724198865999938,
+  "numpy_fp32_matmul_seconds": 0.08859736440000461,
+  "torch_speedup_over_emitted_program": 19.66096325523958,
+  "torch_speedup_over_optimised_program": 6.39420839542924,
+  "optimised_program_speedup_over_emitted": 3.0748080199096712,
+  "emitted_program_max_abs_error_vs_torch": 1.4891381425741201e-06,
+  "optimised_program_max_abs_error_vs_torch": 1.4891381399095849e-06,
+  "prediction_agreement_emitted": 1.0,
+  "prediction_agreement_optimised": 1.0,
+  "threads": 2
+ }
+}

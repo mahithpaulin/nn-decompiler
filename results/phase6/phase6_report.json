@@ -1,0 +1,44 @@
+{
+ "brain": {
+  "network": "hardwired brain",
+  "units": 603,
+  "calls": 175,
+  "inputs": 142,
+  "state": 5,
+  "correctness": {
+   "literal_max_abs_error": 0.0,
+   "literal_bit_exact": true,
+   "native_max_abs_error": 4.440892098500626e-16
+  },
+  "single_step_seconds": {
+   "dag": 0.0007464179332600906,
+   "literal_program": 0.0004642538663271504,
+   "native_program": 0.0003445102668289716
+  },
+  "single_step_speedup_vs_dag": {
+   "literal_program": 1.607779681330871,
+   "native_program": 2.1666057738437203
+  },
+  "rollout_8_steps_seconds": {
+   "dag": 0.007001107699761633,
+   "literal_program": 0.003717261500423774,
+   "native_program": 0.002767969199339859
+  },
+  "rollout_speedup_vs_dag": {
+   "literal_program": 1.8834046781383271,
+   "native_program": 2.5293300595365538
+  },
+  "evaluations_per_second": {
+   "dag": 1339.7320126438444,
+   "literal_program": 2153.9939083572867,
+   "native_program": 2902.671113997422
+  }
+ },
+ "cnn_numpy": {
+  "network": "cnn_mnist",
+  "parameters": 824458,
+  "batch": 4,
+  "numpy_dense_seconds": 0.04081494866598708,
+  "note": "torch comparison is measured on a Kaggle CPU kernel, not on the phone"
+ }
+}

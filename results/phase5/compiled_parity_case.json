@@ -1,0 +1,95 @@
+{
+ "name": "compiled_parity",
+ "units": 13,
+ "parameters": 31,
+ "model": "opencode/deepseek-v4.1-flash-free",
+ "prompt_chars": 3640,
+ "seconds": 38.9,
+ "call_ok": true,
+ "parsed": true,
+ "attempts": 1,
+ "parse_error": null,
+ "score": {
+  "calls": 7,
+  "ops": [
+   "constant",
+   "sub",
+   "abs",
+   "sub",
+   "abs",
+   "sub",
+   "abs"
+  ],
+  "unit_exact": true,
+  "function_exact": true,
+  "op_sequence_identical": true,
+  "error": null,
+  "reference_ops": [
+   "constant",
+   "sub",
+   "abs",
+   "sub",
+   "abs",
+   "sub",
+   "abs"
+  ],
+  "rebuilt_units": 13,
+  "original_units": 13,
+  "max_abs_error": 0.0,
+  "function_close": true
+ },
+ "support": {
+  "calls": 7,
+  "supported": 7,
+  "unsupported": 0,
+  "support_rate": 1.0,
+  "rows_covered": 13,
+  "rows_total": 13,
+  "unsupported_detail": [],
+  "per_call": [
+   {
+    "index": 0,
+    "op": "constant",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 1,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 2,
+    "op": "abs",
+    "rows": 3,
+    "supported": true
+   },
+   {
+    "index": 3,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 4,
+    "op": "abs",
+    "rows": 3,
+    "supported": true
+   },
+   {
+    "index": 5,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 6,
+    "op": "abs",
+    "rows": 3,
+    "supported": true
+   }
+  ]
+ },
+ "raw_answer": "{\"calls\": [{\"op\": \"constant\", \"args\": [1.0]}, {\"op\": \"sub\", \"args\": [0, 1]}, {\"op\": \"abs\", \"args\": [5]}, {\"op\": \"sub\", \"args\": [2, 3]}, {\"op\": \"abs\", \"args\": [9]}, {\"op\": \"sub\", \"args\": [8, 12]}, {\"op\": \"abs\", \"args\": [13]}]}\n"
+}

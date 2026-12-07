@@ -334,7 +334,7 @@ Each model becomes a runnable numpy program plus a machine-readable structural
 description (`results/phase3/*_recovered.py`, `structural_report`). For the
 235,146-parameter MNIST MLP the recovered *program* is 1,312 bytes; the weights
 travel beside it as data, which is the honest decomposition for a trained model
-(see §7.3 — there is no shorter exact program here to find).
+(see §9.3 — there is no shorter exact program here to find).
 
 ### 5.2 The ambiguity no decompiler can remove
 
@@ -395,7 +395,7 @@ exact finite description. The recovered truth table:
 The recovered program is a lookup table that reproduces the network's output on
 every point of the domain (`results/phase3/mlp_bool_truth_table.py`). The
 compression comes from the *domain being finite*, not from the network being
-compressible — and that distinction is exactly what §7.3 is about.
+compressible — and that distinction is exactly what §9.3 is about.
 
 ### 5.5 Dependability belongs to the representation, not the function
 
@@ -449,7 +449,7 @@ in-process copy of the same arithmetic.
 The recovered program is *bit-exact* against the reference implementation, and
 it is short: 1.5 kB of code for 824,458 parameters, because the parameters
 travel beside the program as data. That is the honest shape of a decompile of a
-trained model — the weights *are* the information (§7.3).
+trained model — the weights *are* the information (§9.3).
 
 ### 6.2 Round-trip utility: the decompiled program classifies digits
 
@@ -551,13 +551,128 @@ Status recorded 2026-12-03: both GPU smoke kernels were still `QUEUED` after
 pushes the GPU version of the phase-4 kernel and records the run id here. No
 result in this report depends on it.
 
+
 ---
 
-## 7. What cannot be done, and why
+## 7. Phase 5 — can a language model do the decompiling?
+
+The decompiler of phases 1-4 is a deterministic footprint matcher: it knows
+what each helper of HARDWIRED's compiler writes, and it looks for exactly that.
+Phase 5 asks what happens when the matcher is a **language model** instead.
+
+The experiment is built so the answer cannot be flattering by construction:
+
+* the model sees **only the weights** -- the same rows the deterministic
+  decompiler sees. No unit names, no source program, no examples;
+* the model's answer is **recompiled with the exact forward compiler** and
+  compared row by row with the original network. The model's own opinion of
+  its answer is never used;
+* every individual call is checked against the rows it claims to describe, so a
+  network where the model invents structure shows up as *unsupported calls*
+  rather than as a vague low score;
+* the same measurement runs on **trained** networks, where phases 3 and 4
+  showed that no program exists to recover.
+
+The model is called through OpenCode's own provider configuration
+(`opencode/deepseek-v4.1-flash-free`), so the experiment runs from the phone
+with no new credentials and no local inference. One model is used on purpose:
+this is an application experiment, not a model comparison.
+
+---
+
+## 8. Phase 6 — the decompiled code is faster than the model
+
+The question this phase answers is the practical one: **once the network has
+become code, is the code faster?**
+
+The compiled HARDWIRED brain is *data* plus a generic interpreter: 603 rows,
+each "bias plus a weighted sum, maybe rectified" (`src/brain/runtime.js`, 25
+lines). The recovered program is 175 helper calls whose semantics are far
+stronger than that: a maximum is a maximum, an absolute value is an absolute
+value, and the intermediate rows those helpers need never have to exist.
+
+Three evaluators are timed on exactly the same inputs, in the language the
+brain ships in (JavaScript, Node v26.12.1, phone CPU):
+
+| evaluator | what it is | µs per forward | speed-up vs the shipped runtime | max abs error |
+| --- | --- | --- | --- | --- |
+| upstream runtime | the shipped DAG interpreter, 603 rows | **15.02** | 1.00× | — (reference) |
+| interpreted program | the 175 calls, interpreted literally | 18.2 | **0.82×** (slower) | **0.0** (bit-exact) |
+| interpreted program (native) | helper semantics fused | 18.2 | 0.83× (slower) | 3.3e-16 |
+| **generated code (literal)** | **straight-line JS from the recovered program** | **0.935** | **16.1×** | **0.0** (bit-exact) |
+| **generated code (native)** | straight-line JS, fused semantics | **0.889** | **16.9×** | 3.3e-16 |
+
+Three things are worth separating here, because they are usually conflated:
+
+1. **Interpreting the program is not the win.** An interpreter that walks the
+   175 calls is *slower* than the shipped 603-row interpreter: it pays for
+   dispatch on every call. Recovering the program does not, by itself, buy
+   speed.
+2. **Generating code is the win.** Straight-line JavaScript with the helper
+   semantics written out is **16-17× faster** than the generic runtime that
+   shipped the same network -- and it is **bit-exact**. The generic runtime
+   pays for generality on every row; generated code does not, and V8 can
+   optimise straight-line code with constants folded away.
+3. **The trade is regeneration.** The shipped runtime is data-driven: change
+   the weights and the network changes. Generated code is specific to one
+   checkpoint. The recovered program is the thing that can be regenerated from
+   either side -- it is the intermediate representation that makes fast code
+   *derivable*, not just readable.
+
+The same measurement in Python (`phases/phase6_speed.py`, phone CPU) shows the
+same ordering for an interpreted program against a Python row-loop evaluator:
+
+| evaluator | ms per step | 8-step rollout | speed-up vs the DAG |
+| --- | --- | --- | --- |
+| DAG (603 rows, generic loop) | 0.746 | 7.00 | 1.00× |
+| literal program | 0.464 | 3.72 | **1.61×** / **1.88×** |
+| native program | 0.345 | 2.77 | **2.17×** / **2.53×** |
+
+So the effect is not a JavaScript artefact: fusing the helper semantics is
+worth ~2× even when the program is only interpreted, and ~17× when it is
+emitted as code.
+
+### 8.1 The trained image model: the honest comparison
+
+For a *trained* network the expectation reverses, because the baseline is not
+a hand-written interpreter but torch's CPU convolution, which is a heavily
+optimised library call. The decompiled program is im2col plus a matrix
+product written by us.
+
+Measured on the Kaggle CPU kernel `nndec-phase6-cpu-speed` (torch 2.11.0+cpu,
+2 threads, the published `cnn_mnist` checkpoint):
+
+| variant | batch 1 | vs torch | batch 64 | vs torch |
+| --- | --- | --- | --- | --- |
+| torch fp32 (oneDNN) | **0.540 ms** | 1.00× | **13.9 ms** | 1.00× |
+| decompiled program as emitted (float64, `np.einsum`) | 3.34 ms | **6.2× slower** | 272 ms | **19.7× slower** |
+| decompiled program optimised (float32, `np.matmul`) | 2.47 ms | **4.6× slower** | 88.6 ms | **6.4× slower** |
+
+All three agree on every prediction (`prediction_agreement = 1.000`; the largest
+logit difference is 1.5e-06, which is float32 rounding).
+
+**So the answer depends on what the baseline is.** Against the *shipped
+runtime* of a compiled network, generated code wins by 16-17×. Against *torch*,
+the decompiled program loses by 4.6-19.7×, because torch's convolution is a
+tuned library kernel (oneDNN) and the decompiled program is im2col plus a
+matrix product written from scratch. The two obvious fixes -- float32 instead
+of float64, and `np.matmul` instead of `np.einsum` -- recover 1.4-3.1× of that
+gap, but do not close it.
+
+The honest summary is that **decompiling does not automatically make a model
+faster; it makes a faster implementation *possible***. For the compiled
+network the compiler had hidden the structure inside a generic row format, and
+recovering it was worth 17×. For the trained network the structure was already
+explicit in the weights, and the remaining gap is a library-optimisation gap
+that no amount of decompilation closes.
+
+---
+
+## 9. What cannot be done, and why
 
 This is the part the user asked for: the mathematical wall.
 
-**7.1 "The original program" of a trained network is not well defined.**
+**9.1 "The original program" of a trained network is not well defined.**
 Take a one-hidden-layer ReLU network with `H` hidden units. For any
 permutation `σ` of `{1..H}`, permuting the rows of `W₁` (and the biases) and
 the corresponding columns of `W₂` leaves the function unchanged and produces a
@@ -569,7 +684,7 @@ can output *the* program, because there is no unique one. What can be done is
 to output a canonical representative of the equivalence class, and to report
 the size of the class.
 
-**7.2 A trained network usually contains no program to recover.** The exact
+**9.2 A trained network usually contains no program to recover.** The exact
 recovery in phase 2 works because the network was *compiled from* a program.
 A trained network was optimised through a loss landscape; its weights are not
 the image of any compact program under the compiler of §1. The phase-3 and
@@ -578,7 +693,7 @@ vanishing fraction of trained rows, which is the expected value for
 coincidence, not structure. A decompiler that reported motifs here would be
 hallucinating.
 
-**7.3 Short code cannot replace many numbers, in general.** Suppose the
+**9.3 Short code cannot replace many numbers, in general.** Suppose the
 function `f` is computed by a network whose weights are generic reals, and
 suppose `P` is a program computing `f`. If `P` mentions `k` independent real
 constants and the network has `N` weights in an open set of weight space, then
@@ -597,7 +712,7 @@ project came from a *finite domain* (16 points → a 16-entry table, 45.1×
 fewer numbers than the network's 722 weights), never from trained weights
 themselves.
 
-**7.4 Program equivalence is undecidable in general.** Deciding whether an
+**9.4 Program equivalence is undecidable in general.** Deciding whether an
 arbitrary program computes the same function as a given network is a special
 case of the semantic-equivalence problem, which is undecidable by Rice's
 theorem (any non-trivial semantic property of a computable function is
@@ -605,7 +720,7 @@ undecidable). For a *bounded* DSL it is decidable but the search is
 combinatorial. This is why the decompiler here does not search: it recognises
 footprints, and a footprint is decidable to check.
 
-**7.5 The practical wall.** For a network with `N` weights, a decompiler can
+**9.5 The practical wall.** For a network with `N` weights, a decompiler can
 at best return a program containing `Θ(N)` numbers unless the network lies in
 some structured family. The interesting question is therefore never "can we
 decompile this network" but "which family is this network in, and what is the
@@ -617,7 +732,7 @@ none", with the fit residual reported so the claim can be checked.
 
 ---
 
-## 8. Reproducing
+## 10. Reproducing
 
 ```sh
 git clone https://github.com/mahithpaulin/nn-decompiler && cd nn-decompiler

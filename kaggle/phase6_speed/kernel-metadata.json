@@ -1,0 +1,13 @@
+{
+ "id": "mahithpaulin/nndec-phase6-cpu-speed",
+ "title": "NNDec Phase6 CPU Speed",
+ "code_file": "phase6_speed.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

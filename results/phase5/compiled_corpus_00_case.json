@@ -1,0 +1,199 @@
+{
+ "name": "compiled_corpus_00",
+ "units": 37,
+ "parameters": 104,
+ "model": "opencode/deepseek-v4.1-flash-free",
+ "prompt_chars": 4545,
+ "seconds": 121.1,
+ "call_ok": true,
+ "parsed": true,
+ "attempts": 1,
+ "parse_error": null,
+ "score": {
+  "calls": 20,
+  "ops": [
+   "constant",
+   "constant",
+   "abs",
+   "lin",
+   "lin",
+   "relu",
+   "sub",
+   "sub",
+   "mux",
+   "relu",
+   "sub",
+   "mux",
+   "max",
+   "sub",
+   "relu",
+   "relu",
+   "relu",
+   "relu",
+   "relu",
+   "constant"
+  ],
+  "unit_exact": true,
+  "function_exact": true,
+  "op_sequence_identical": false,
+  "error": null,
+  "reference_ops": [
+   "constant",
+   "constant",
+   "abs",
+   "lin",
+   "lin",
+   "relu",
+   "sub",
+   "sub",
+   "mux",
+   "and",
+   "sub",
+   "mux",
+   "max",
+   "sub",
+   "and",
+   "and",
+   "and",
+   "relu",
+   "relu",
+   "constant"
+  ],
+  "rebuilt_units": 37,
+  "original_units": 37,
+  "max_abs_error": 0.0,
+  "function_close": true
+ },
+ "support": {
+  "calls": 20,
+  "supported": 20,
+  "unsupported": 0,
+  "support_rate": 1.0,
+  "rows_covered": 37,
+  "rows_total": 37,
+  "unsupported_detail": [],
+  "per_call": [
+   {
+    "index": 0,
+    "op": "constant",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 1,
+    "op": "constant",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 2,
+    "op": "abs",
+    "rows": 3,
+    "supported": true
+   },
+   {
+    "index": 3,
+    "op": "lin",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 4,
+    "op": "lin",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 5,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 6,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 7,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 8,
+    "op": "mux",
+    "rows": 8,
+    "supported": true
+   },
+   {
+    "index": 9,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 10,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 11,
+    "op": "mux",
+    "rows": 8,
+    "supported": true
+   },
+   {
+    "index": 12,
+    "op": "max",
+    "rows": 2,
+    "supported": true
+   },
+   {
+    "index": 13,
+    "op": "sub",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 14,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 15,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 16,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 17,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 18,
+    "op": "relu",
+    "rows": 1,
+    "supported": true
+   },
+   {
+    "index": 19,
+    "op": "constant",
+    "rows": 1,
+    "supported": true
+   }
+  ]
+ },
+ "raw_answer": "{\"calls\":[{\"op\":\"constant\",\"args\":[1.0]},{\"op\":\"constant\",\"args\":[0.0]},{\"op\":\"abs\",\"args\":[1]},{\"op\":\"lin\",\"args\":[[[3,0.5],[2,-0.5],[1,1.0]],1.0]},{\"op\":\"lin\",\"args\":[[[1,-1.0],[4,2.0]],1.0]},{\"op\":\"relu\",\"args\":[[[2,2.0]],-1.0]},{\"op\":\"sub\",\"args\":[9,1]},{\"op\":\"sub\",\"args\":[3,13]},{\"op\":\"mux\",\"args\":[14,3,11,5,1]},{\"op\":\"relu\",\"args\":[[[0,1.0],[9,1.0]],-1.0]},{\"op\":\"sub\",\"args\":[12,9]},{\"op\":\"mux\",\"args\":[9,13,10,5,2]},{\"op\":\"max\",\"args\":[22,4]},{\"op\":\"sub\",\"args\":[22,34]},{\"op\":\"relu\",\"args\":[[[2,1.0],[34,1.0]],-1.0]},{\"op\":\"relu\",\"args\":[[[9,1.0]],0.0]},{\"op\":\"relu\",\"args\":[[[12,1.0],[2,1.0]],-1.0]},{\"op\":\"relu\",\"args\":[[[23,1.0],[32,1.0],[11,1.0]],-1.0]},{\"op\":\"relu\",\"args\":[[[32,1.0],[36,1.0],[11,-1.0]],0.0]},{\"op\":\"constant\",\"args\":[0.0]}]}\n"
+}
